@@ -49,3 +49,12 @@ Dashboard → Storage & Databases → KV → Create namespace → `gmc-sports`.
 - **Ads:** Admin, Ads tab. Upload many images, set a weight for each (shown as a percent share). Every sponsored space picks randomly by weight. You can pin one ad to the first home slot.
 - **Manager view** (`/managerview?game=cricket&type=male`) now shows every detail, including phone and email. Share the link only with that event's managers.
 - **Admin:** Overview tab with totals and per-event counts.
+
+## Version 11 notes
+- **Event dates:** Admin, Content, "First day of the event". Day 1 starts on that date (Nepal time) and runs 7 days. If you leave it empty the site assumes the next 20 October. The home countdown, the default day on Scores, and the manager day rules all follow it. Before Day 1 the Live and Scores pages show the test-run banner and managers can edit any match so you can practise.
+- **Game passes:** Admin, Keys. Tick the event categories a manager may handle (for example Cricket Male). Their key opens **ScoreDex** (`/scoredex`). Managers can update today's matches and any earlier result you have not locked, and can add matches for upcoming days. They cannot touch other games.
+- **Results:** managers set a match to Result. In Admin, Results shows the winner and loser; press **Verify and lock** to freeze it (managers can no longer change it), or **Unlock** to reopen.
+- **Matches:** Admin, Matches. Pick the event and category, day, teams and time. Managers' own additions appear there too.
+- **Sponsors:** Admin, Ads. Banner size **1200 x 300 px (4:1)**. Each banner has a name, markdown details and a weight. Chance of showing = its weight divided by the total of all weights. Clicking a banner opens the Our sponsors page at that sponsor, and sponsors are listed highest weight first. The intro text of that page is under Content.
+- **Sample text:** Admin, Content, "Fill with sample content" loads ready-made rules for every event, help blocks, transport and the sponsors intro. Replace the placeholder phone numbers (98XXXXXXXX). Rules, help, transport and sponsor details all accept markdown.
+- **Paste the new `worker.js`** before using any of this. It now enforces the pass, day and lock rules on the server.
