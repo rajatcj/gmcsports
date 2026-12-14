@@ -121,3 +121,9 @@ h1,h2,.title{color:var(--head)}h2.sh,.crumbs{color:var(--m)}
 .lr .pill.live{animation:lg 2s ease-in-out infinite}
 #bgs .corner{width:min(38vw,270px);opacity:.42}[data-theme=dark] #bgs .corner{opacity:.14}
 .hero2c{display:flex;flex-direction:column;align-items:center}.hero2c>.cta2{order:1;margin-bottom:6px}.hero2c>.orn,.hero2c>.details,.hero2c>.cd{order:2}.hero2c>.cd{margin-top:8px}.hero2c .lead{margin-bottom:22px}
+/* ---- v13 ---- */
+.btn.o,.btn.o:hover{color:var(--t)}.regn{margin:0 0 14px;font-weight:600;color:var(--rt);text-align:inherit}.hero2c .regn{margin:-6px 0 22px}
+#v.norf *{animation:none!important}.norf .rv{transition:none}
+/* ---- v14: Instagram card colour, spacing ---- */
+.jn .ji{background:#3A1730;border-color:#7A2E5C}.jn .ji svg{color:#F58AB7}[data-theme=light] .jn .ji{background:#FDEAF2;border-color:#EBAFCB}[data-theme=light] .jn .ji small{color:var(--m)}[data-theme=light] .jn .ji svg{color:#C13584}
+.jn{margin-bottom:18px}.jn+.sp,.jn+a.sp{margin-top:6px}body.home #v>section{margin-bottom:28px}body.home #v>section:last-of-type{margin-bottom:8px}.sp{margin-block:6px}

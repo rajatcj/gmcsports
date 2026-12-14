@@ -66,3 +66,8 @@ Dashboard → Storage & Databases → KV → Create namespace → `gmc-sports`.
 - **Chess** now has Male and Female categories.
 - **Live badge:** matches that are live show a pulsing red indicator.
 - **Paste the new `worker.js`:** it adds the entry counts endpoint and the new default date.
+
+## Version 15 notes
+- **Manager view password:** Admin, Keys, "Manager view password". Until you set one, `/managerview` stays locked. The password is stored on the server only. Paste the new `worker.js`.
+- **Registration notice:** Admin, Content, "Registration notice". Default text: open till 18th December, midnight. It is a message only and does not close the form by itself.
+- The site opens in the white theme for everyone. The moon button still switches to dark.

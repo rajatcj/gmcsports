@@ -32,6 +32,7 @@ export default {
       if (!raw) return null;
       return Array.isArray(raw) ? { name: 'Legacy pass', scopes: [], ids: raw } : { name: raw.name || '', scopes: raw.scopes || [], ids: raw.ids || [] };
     };
+    const mvOk = async () => { if (adm) return true; const pw = await K.get('mvpass'); return !!pw && r.headers.get('x-mvpass') === pw; };
     try {
       if (p === '/api/auth') return adm ? J({ ok: 1 }) : J({ error: 'Unauthorized' }, 401);
 
@@ -72,7 +73,14 @@ export default {
         return J({ ok: 1, at: e.at });
       }
 
+      if (p === '/api/mvpass') {
+        if (!adm) return J({ error: 'Unauthorized' }, 401);
+        if (r.method === 'POST') { const v = String((await body()).password || '').trim(); if (v && v.length < 4) return J({ error: 'Use at least 4 characters' }, 400); if (v) await K.put('mvpass', v.slice(0, 60)); else await K.delete('mvpass'); return J({ ok: 1 }); }
+        return J({ set: !!(await K.get('mvpass')) });
+      }
+
       if (p === '/api/counts') {
+        if (!(await mvOk())) return J({ error: 'Manager password required' }, 401);
         const out = {}; let cursor;
         do { const l = await K.list({ prefix: 'reg:', cursor, limit: 1000 }); for (const k of l.keys) { const [, g, c] = k.name.split(':'); out[g + ':' + c] = (out[g + ':' + c] || 0) + 1; } cursor = l.list_complete === false ? l.cursor : null; } while (cursor);
         return J(out);
@@ -80,6 +88,7 @@ export default {
 
       if (p === '/api/regs') {
         const g = q.get('game'), c = q.get('cat');
+        if (!(await mvOk())) return J({ error: 'Manager password required' }, 401);
         if (!adm && !(g && c)) return J({ error: 'game and cat required' }, 400);
         const prefix = ['reg', g, c].filter(Boolean).join(':') + ':';
         const l = await K.list({ prefix, limit: 1000 });
