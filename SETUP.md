@@ -51,10 +51,18 @@ Dashboard → Storage & Databases → KV → Create namespace → `gmc-sports`.
 - **Admin:** Overview tab with totals and per-event counts.
 
 ## Version 11 notes
-- **Event dates:** Admin, Content, "First day of the event". Day 1 starts on that date (Nepal time) and runs 7 days. If you leave it empty the site assumes the next 20 October. The home countdown, the default day on Scores, and the manager day rules all follow it. Before Day 1 the Live and Scores pages show the test-run banner and managers can edit any match so you can practise.
+- **Event dates:** Admin, Content, "First day of the event". Day 1 starts on that date (Nepal time) and runs 7 days. If you leave it empty the site uses 20 December 2026 (5 Poush 2083). The home countdown, the default day on Scores, and the manager day rules all follow it. Before Day 1 the Live and Scores pages show the test-run banner and managers can edit any match so you can practise.
 - **Game passes:** Admin, Keys. Tick the event categories a manager may handle (for example Cricket Male). Their key opens **ScoreDex** (`/scoredex`). Managers can update today's matches and any earlier result you have not locked, and can add matches for upcoming days. They cannot touch other games.
 - **Results:** managers set a match to Result. In Admin, Results shows the winner and loser; press **Verify and lock** to freeze it (managers can no longer change it), or **Unlock** to reopen.
 - **Matches:** Admin, Matches. Pick the event and category, day, teams and time. Managers' own additions appear there too.
 - **Sponsors:** Admin, Ads. Banner size **1200 x 300 px (4:1)**. Each banner has a name, markdown details and a weight. Chance of showing = its weight divided by the total of all weights. Clicking a banner opens the Our sponsors page at that sponsor, and sponsors are listed highest weight first. The intro text of that page is under Content.
 - **Sample text:** Admin, Content, "Fill with sample content" loads ready-made rules for every event, help blocks, transport and the sponsors intro. Replace the placeholder phone numbers (98XXXXXXXX). Rules, help, transport and sponsor details all accept markdown.
 - **Paste the new `worker.js`** before using any of this. It now enforces the pass, day and lock rules on the server.
+
+## Version 12 notes
+- **Dates:** the event now defaults to **20 December 2026** (5 Poush 2083), seven days. Change it in Admin, Content if needed. The venue, Poush dates and contact from the banner appear on the home page and can be edited under "Event details".
+- **Theme:** the site opens in the banner-style light theme (cream, teal, red, gold). The moon/sun button at the top right switches to the dark theme and remembers the choice.
+- **Manager view** (`/managerview`): games show entry counts; opening a game lists its categories with counts; opening a category lists the entries. Managers cannot delete entries. Only Admin can, and the server refuses delete requests without the admin token. There are no sponsor spaces on that page.
+- **Chess** now has Male and Female categories.
+- **Live badge:** matches that are live show a pulsing red indicator.
+- **Paste the new `worker.js`:** it adds the entry counts endpoint and the new default date.

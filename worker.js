@@ -6,7 +6,7 @@ const NAMES = { cricket: 'Cricket', football: 'Football', futsal: 'Futsal', voll
 const NP = 20700000; // Nepal is UTC+5:45
 const fmt = t => new Date(t).toLocaleString('en-GB', { timeZone: 'Asia/Kathmandu', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 const npDate = () => { const n = new Date(Date.now() + NP); return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()); };
-const startOf = c => { if (c && /^\d{4}-\d\d-\d\d$/.test(c.start || '')) return c.start; const n = new Date(Date.now() + NP); let y = n.getUTCFullYear(); if (npDate() > Date.UTC(y, 9, 26)) y++; return y + '-10-20'; };
+const startOf = c => (c && /^\d{4}-\d\d-\d\d$/.test(c.start || '')) ? c.start : '2026-12-20'; // 5 Poush 2083
 const dayNo = c => { const [y, m, d] = startOf(c).split('-').map(Number); return Math.floor((npDate() - Date.UTC(y, m - 1, d)) / 864e5) + 1; };
 const clean = (v, d = 0) => typeof v === 'string' ? v.slice(0, 80) : typeof v === 'number' ? v : typeof v === 'boolean' ? v : Array.isArray(v) && d < 3 ? v.slice(0, 12).map(x => clean(x, d + 1)) : v && typeof v === 'object' && d < 3 ? Object.fromEntries(Object.entries(v).slice(0, 24).map(([k, x]) => [k.slice(0, 20), clean(x, d + 1)])) : '';
 const inScope = (k, m) => !!k && ((k.scopes || []).includes('*') || (k.scopes || []).includes((m.gid || '') + ':' + (m.cat || '')) || (k.ids || []).includes('*') || (k.ids || []).includes(m.id));
@@ -70,6 +70,12 @@ export default {
         await K.put(`reg:cultural:open:${e.at}${Math.random().toString(36).slice(2, 6)}`, JSON.stringify(e));
         notify(env, ctx, 'New Cultural Festival entry', [`**Title:** ${e.team}`, `**Name:** ${e.name}`, `**Phone:** ${e.phone}`, `**Submitted:** ${fmt(e.at)} (Nepal time)`, `**Details:**\n${e.desc}`]);
         return J({ ok: 1, at: e.at });
+      }
+
+      if (p === '/api/counts') {
+        const out = {}; let cursor;
+        do { const l = await K.list({ prefix: 'reg:', cursor, limit: 1000 }); for (const k of l.keys) { const [, g, c] = k.name.split(':'); out[g + ':' + c] = (out[g + ':' + c] || 0) + 1; } cursor = l.list_complete === false ? l.cursor : null; } while (cursor);
+        return J(out);
       }
 
       if (p === '/api/regs') {
