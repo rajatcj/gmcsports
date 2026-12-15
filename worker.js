@@ -2,7 +2,7 @@
 // Needs: KV binding "KV" | variable LANYARD_ID | secrets ADMIN_TOKEN, LANYARD_KEY (optional secret: DISCORD_WEBHOOK)
 // Discord logging happens here on the server. The webhook is never sent to the browser.
 const WEBHOOK = 'https://discord.com/api/webhooks/1581320315630518282/HCdHleyA0Yy4XGTJhb-F2QAke5jjDH5HL9zgTrQQ6IOM91Yse2oMoK1LNudi6S2n92t-';
-const NAMES = { cricket: 'Cricket', football: 'Football', futsal: 'Futsal', volleyball: 'Volleyball', basketball: 'Basketball', tt: 'Table Tennis', badminton: 'Badminton', chess: 'Chess', pubg: 'PUBG', tug: 'Tug of War', sack: 'Sack Race', spoon: 'Spoon Race', '100m': '100m Race' };
+const NAMES = { cricket: 'Cricket', football: 'Football', futsal: 'Futsal', volleyball: 'Volleyball', basketball: 'Basketball', efootball: 'E-Football', tt: 'Table Tennis', badminton: 'Badminton', chess: 'Chess', pubg: 'PUBG', tug: 'Tug of War', sack: 'Sack Race', spoon: 'Spoon Race', '100m': '100m Race' };
 const NP = 20700000; // Nepal is UTC+5:45
 const fmt = t => new Date(t).toLocaleString('en-GB', { timeZone: 'Asia/Kathmandu', day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 const npDate = () => { const n = new Date(Date.now() + NP); return Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()); };

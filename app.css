@@ -127,3 +127,6 @@ h1,h2,.title{color:var(--head)}h2.sh,.crumbs{color:var(--m)}
 /* ---- v14: Instagram card colour, spacing ---- */
 .jn .ji{background:#3A1730;border-color:#7A2E5C}.jn .ji svg{color:#F58AB7}[data-theme=light] .jn .ji{background:#FDEAF2;border-color:#EBAFCB}[data-theme=light] .jn .ji small{color:var(--m)}[data-theme=light] .jn .ji svg{color:#C13584}
 .jn{margin-bottom:18px}.jn+.sp,.jn+a.sp{margin-top:6px}body.home #v>section{margin-bottom:28px}body.home #v>section:last-of-type{margin-bottom:8px}.sp{margin-block:6px}
+/* ---- v17 ---- */
+#v>.tw{grid-column:1/-1}.tw{overflow-x:auto;border:1px solid var(--bd);border-radius:12px;background:var(--s1)}.dt{border-collapse:collapse;width:100%;min-width:820px;font-size:14px}.dt th{text-align:left;padding:10px 12px;background:var(--s2);color:var(--m);font-weight:600;white-space:nowrap}.dt td{padding:10px 12px;border-top:1px solid var(--bd);vertical-align:top}.dt td:nth-child(2){font-weight:600}.dt tr:hover td{background:var(--s2)}.pre{white-space:pre-line}
+.sdx{padding:12px 0;background:none;border:0;backdrop-filter:none;text-align:center}.sdx small{display:block;margin-bottom:8px}.qk{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.btn.sm2{width:auto;min-height:38px;padding:8px 14px;font-size:13px}
