@@ -123,6 +123,7 @@ export default {
       }
 
       if (p === '/api/match' && r.method === 'POST') {          // a manager adds a fixture for a later day
+        if (!adm) return J({ error: 'Only the organisers can add matches' }, 403);
         const k = await getKey(), d = await body(), c = await cfgGet(), dn = dayNo(c);
         if (!adm && !k) return J({ error: 'Invalid key' }, 403);
         const day = parseInt(d.day, 10), m = { gid: String(d.gid || ''), cat: String(d.cat || '') };

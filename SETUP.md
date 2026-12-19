@@ -52,7 +52,7 @@ Dashboard → Storage & Databases → KV → Create namespace → `gmc-sports`.
 
 ## Version 11 notes
 - **Event dates:** Admin, Content, "First day of the event". Day 1 starts on that date (Nepal time) and runs 7 days. If you leave it empty the site uses 20 December 2026 (5 Poush 2083). The home countdown, the default day on Scores, and the manager day rules all follow it. Before Day 1 the Live and Scores pages show the test-run banner and managers can edit any match so you can practise.
-- **Game passes:** Admin, Keys. Tick the event categories a manager may handle (for example Cricket Male). Their key opens **Live Broadcast Control** (`/scoredex`). Managers can update today's matches and any earlier result you have not locked, and can add matches for upcoming days. They cannot touch other games.
+- **Game passes:** Admin, Keys. Tick the event categories a manager may handle (for example Cricket Male). Their key opens **Live Broadcast Control** (`/scoredex`). Managers can update today's matches and any earlier result you have not locked. They cannot touch other games.
 - **Results:** managers set a match to Result. In Admin, Results shows the winner and loser; press **Verify and lock** to freeze it (managers can no longer change it), or **Unlock** to reopen.
 - **Matches:** Admin, Matches. Pick the event and category, day, teams and time. Managers' own additions appear there too.
 - **Sponsors:** Admin, Ads. Banner size **1200 x 300 px (4:1)**. Each banner has a name, markdown details and a weight. Chance of showing = its weight divided by the total of all weights. Clicking a banner opens the Our sponsors page at that sponsor, and sponsors are listed highest weight first. The intro text of that page is under Content.
