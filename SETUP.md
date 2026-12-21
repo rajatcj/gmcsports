@@ -71,3 +71,6 @@ Dashboard → Storage & Databases → KV → Create namespace → `gmc-sports`.
 - **Manager view password:** Admin, Keys, "Manager view password". Until you set one, `/managerview` stays locked. The password is stored on the server only. Paste the new `worker.js`.
 - **Registration notice:** Admin, Content, "Registration notice". Default text: open till 18th December, midnight. It is a message only and does not close the form by itself.
 - The site opens in the white theme for everyone. The moon button still switches to dark.
+
+## Registration open / closed
+Registration is **closed by default**, on the website and on the server (the Worker refuses new registrations). To reopen: Admin, Content, tick "Registration is open", then Save. The closed message and one contact line per event (name and phone) are in the same place. Events with no contact line show the main contact (Rudra Kashyap, 9821885964).

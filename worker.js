@@ -56,6 +56,7 @@ export default {
       }
 
       if (p === '/api/register' && r.method === 'POST') {
+        if ((await cfgGet()).regOpen !== true) return J({ error: 'Registrations are closed. Please contact your game manager.' }, 403);
         const d = await body(), s = x => String(x || '').slice(0, 120);
         if (!/^[a-z0-9]+$/.test(d.game || '') || !/^[a-z-]+$/.test(d.cat || '') || !d.name || !d.phone || !d.email) return J({ error: 'Invalid form' }, 400);
         const e = { game: d.game, cat: d.cat, mode: s(d.mode), team: s(d.team), name: s(d.name), phone: s(d.phone), email: s(d.email), batch: s(d.batch), dept: s(d.dept), partner: s(d.partner), players: (d.players || []).slice(0, 20).map(s), subs: (d.subs || []).slice(0, 10).map(s), at: Date.now() };
@@ -65,6 +66,7 @@ export default {
       }
 
       if (p === '/api/cultural' && r.method === 'POST') {
+        if ((await cfgGet()).regOpen !== true) return J({ error: 'Registrations are closed. Please contact your game manager.' }, 403);
         const d = await body(), s = (x, n = 120) => String(x || '').slice(0, n);
         if (!d.title || !d.name || !d.phone || !d.desc) return J({ error: 'Invalid form' }, 400);
         const e = { game: 'cultural', cat: 'open', mode: 'free', team: s(d.title), name: s(d.name), phone: s(d.phone), desc: s(d.desc, 4000), players: [], subs: [], at: Date.now() };
