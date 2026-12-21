@@ -291,7 +291,7 @@ const CLOSEDNOTE='Registrations are now closed. Please contact your individual g
 const telize=s=>E(s).replace(/(\+?\d[\d ]{8,}\d)/g,m=>`<a href="tel:${m.replace(/\s/g,'')}">${m}</a>`);
 const isOpen=()=>cfg.regOpen===true;
 const contactFor=id=>{const c=(cfg.contacts||{})[id];return c&&c.trim()?telize(c):`${E(MAINC.n)}, ${telize(MAINC.p)}`};
-const regMsg=()=>isOpen()?E(cfg.regNote??REGNOTE):`${E(cfg.closedNote||CLOSEDNOTE)} Main contact: ${E(MAINC.n)}, ${telize(MAINC.p)}.`;
+const regMsg=()=>isOpen()?E(cfg.regNote??REGNOTE):`${E(cfg.closedNote||CLOSEDNOTE)}`;
 (async()=>{let had=1;try{cfg=JSON.parse(sessionStorage.cfg||'')}catch{had=0;cfg={}}
  document.body.insertAdjacentHTML('beforeend',FLOW);
  if(PG=='admin'){try{cfg=await A('/api/config')}catch{}}
